@@ -1,0 +1,5 @@
+# Bi mat va du lieu rieng cua tung may - KHONG dua len GitHub
+.env
+bot.log
+workspace/
+__pycache__/
