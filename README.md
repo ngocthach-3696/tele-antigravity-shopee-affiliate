@@ -69,7 +69,9 @@ Tối đa **6 ảnh** mỗi lần gửi. Bài đăng Facebook vẫn chỉ có 1 
 5. Chạy `setup.ps1`. Nếu đã cài bot rồi thì chạy lại vẫn được, cấu hình cũ được giữ nguyên.
 
 ### Khi bot đang ghép ảnh
-- Chrome phải **mở và không thu nhỏ** cửa sổ (bị cửa sổ khác che thì không sao).
+- **Không cần mở Chrome trước**: chỉ cần bật máy và đăng nhập Windows. Khi có việc, Chrome tự mở đúng profile đã cài, làm xong thì tự tắt.
+- Nếu chính bạn đang mở Chrome profile đó thì bot dùng luôn cửa sổ đang mở: đừng **thu nhỏ** cửa sổ trong lúc bot chạy (bị cửa sổ khác che thì không sao).
+- Máy **ngủ (sleep)** thì bot dừng. Chưa thử trường hợp màn hình đang khóa (Win+L).
 - Đừng để hai trợ lý AI cùng điều khiển Chrome một lúc.
 - Không dùng bot để mở trang Shopee: Shopee chặn truy cập tự động bằng CAPTCHA.
 

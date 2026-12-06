@@ -56,7 +56,8 @@ Your terminal cannot type into prompts, so collect everything first and pass par
 - agy says the MCP tool was denied: `%USERPROFILE%\.gemini\antigravity-cli\settings.json` lacks `"permissions": {"allow": ["mcp(playwright)", "mcp(playwright/*)", "mcp(playwright:*)"]}`. Re-run setup.ps1 (it adds them).
 - Check the MCP server: `agy mcp list` must show `playwright ... --extension --profile-dir-name <profile folder>`.
 - Upload fails with `DOM.setFileInputFiles ... Not allowed`: the extension's "Cho phép truy cập vào các URL của tệp" is off.
-- Clicks or screenshots time out: the Chrome window is minimized. Ask the user to restore it.
+- Chrome does not need to be open beforehand: Playwright MCP launches it with the configured profile and closes it when agy finishes.
+- Clicks or screenshots time out: the user's own Chrome window is minimized. Ask the user to restore it.
 - Wrong Chrome profile opens (not logged in to Flow): re-run setup.ps1 with the right `-ChromeProfile` and that profile's `-PwToken` (each profile's extension has its own token).
 
 ## Rules

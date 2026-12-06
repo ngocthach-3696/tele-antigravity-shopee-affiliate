@@ -47,6 +47,8 @@ still make the image, and write `[LINK]` / a generic name in the post and say so
   the Chrome profile that is logged in to Google Flow. Setup: `setup.ps1` in the repo (see README).
 - In that profile, extension **Playwright MCP Bridge** has **"Cho phép truy cập vào các URL của tệp"** ON.
   Without it, uploading the product photo fails with `DOM.setFileInputFiles ... Not allowed`.
+- Chrome does not need to be open: Playwright MCP launches it with that profile when needed and closes it
+  afterwards. If the user has that Chrome profile open themselves, it is reused.
 - The Chrome window is **not minimized** and the controlled tab is visible. If clicks/screenshots time out
   ("waiting for element to be visible", screenshot timeout), the window is minimized or another tab is in front:
   tell the user to bring Chrome/the Flow tab to the front, then continue.

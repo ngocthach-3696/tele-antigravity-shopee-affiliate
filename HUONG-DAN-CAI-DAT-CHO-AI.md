@@ -93,7 +93,7 @@ Get-Content "$env:USERPROFILE\.gemini\antigravity-cli\settings.json"   # phải 
 Select-String '^[A-Z_]+=' .env | % { $_.Line.Split('=')[0] }           # chỉ xem tên khóa: phải có FLOW_TOOL_URL
 Get-Content bot.log -Encoding UTF8 -Tail 5                             # phải có "Bot đang chạy"
 ```
-Thử Playwright MCP (Chrome profile đã chọn phải đang mở):
+Thử Playwright MCP (không cần mở Chrome trước: Playwright MCP tự mở Chrome đúng profile, xong thì tự tắt):
 ```powershell
 agy -p "Dùng MCP playwright, chỉ liệt kê các tab trình duyệt (browser_tabs, action list) rồi trả lời URL của các tab." --print-timeout 3m
 ```
@@ -103,7 +103,7 @@ Lệnh này trả về danh sách tab là được. Nếu báo bị từ chối 
 
 Nhờ người dùng:
 1. Nhắn `/start` cho bot. Bot phải trả lời hướng dẫn.
-2. Mở sẵn Chrome bằng profile đã chọn, **không thu nhỏ cửa sổ**.
+2. Không cần mở Chrome: bot tự mở khi cần. Nếu người dùng đang tự mở Chrome profile đó thì đừng thu nhỏ cửa sổ trong lúc bot chạy.
 3. Gửi cho bot **một ảnh sản phẩm**, phần chú thích ghi:
    ```
    mẫu: <tên một ảnh trong dự án Dáng mẫu>
@@ -126,7 +126,7 @@ Xong thì tóm tắt ngắn cho người dùng cách dùng hằng ngày, trong `
 | `agy` báo bị từ chối quyền dùng MCP (`mcp` permission … auto-denied) | `settings.json` của `agy` chưa có quyền. Chạy lại `setup.ps1`, script sẽ tự thêm. |
 | Không kết nối được Chrome, hoặc mở nhầm profile chưa đăng nhập Flow | Sai profile hoặc sai token. Chạy lại `setup.ps1` với đúng `-ChromeProfile` và `-PwToken` của profile đó. |
 | `DOM.setFileInputFiles … Not allowed` | Extension chưa bật "Cho phép truy cập vào các URL của tệp" (bước 3B.3). |
-| Bấm nút hoặc chụp màn hình bị hết thời gian chờ | Cửa sổ Chrome đang thu nhỏ. Mở cửa sổ lên. |
+| Bấm nút hoặc chụp màn hình bị hết thời gian chờ | Cửa sổ Chrome (do người dùng tự mở) đang thu nhỏ. Mở cửa sổ lên. |
 | Flow hiện CAPTCHA hoặc trang lạ | Người dùng tự xử lý trên Chrome rồi gửi lại ảnh. |
 | Không thấy tên mẫu | Kiểm tra tên ảnh trong dự án mẫu trên Flow và tên ghi ở dòng `mẫu:`. Nếu dự án mẫu không tên `Dáng mẫu` thì phải có `FLOW_MODELS_PROJECT` trong `.env`. |
 | Không có file 2K, bot gửi bản 768×1376 | Chrome lưu file tải về ở thư mục khác Downloads. Thêm `DOWNLOADS_DIR=<thư mục>` vào `.env` rồi chạy `start.ps1`. |
