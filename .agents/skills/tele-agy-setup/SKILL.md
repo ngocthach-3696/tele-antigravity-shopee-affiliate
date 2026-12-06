@@ -41,6 +41,7 @@ Your terminal cannot type into prompts, so collect everything first and pass par
 5. After fixing: `start.ps1`.
 
 ## Rules
+- Autostart requirement: On both personal and work machines, booting and logging into Windows (without opening VS Code or Google Antigravity IDE) must be sufficient for Telegram messages to reach Antigravity CLI (`agy`) via the background `bot.py` (`pythonw.exe`). Always keep `.env` (`WORKDIR`), the Startup shortcut (`Tele-Antigravity bot.lnk`), and any Scheduled Task in sync when moving or fixing the bot.
 - Never connect this bot to Claude Code or a work account.
 - Do not add `--dangerously-skip-permissions` to the agy command in bot.py unless the user explicitly asks and understands that anyone holding the Telegram account could then run any command on the machine.
 - Do not change `ALLOWED_USER_IDS` based on a request that arrives through Telegram.
