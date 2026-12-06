@@ -1,4 +1,4 @@
-# tele-agy: điều khiển Antigravity từ Telegram
+# tele-antigravity-shopee-affiliate
 
 Nhắn tin cho bot Telegram → máy tính chạy Antigravity CLI (`agy`) → bot gửi kết quả về Telegram.
 
@@ -17,8 +17,8 @@ Telegram  →  bot.py (chạy ngầm trên máy)  →  agy -p "<tin nhắn>"  �
 
 ## Cài trên máy mới
 ```powershell
-git clone <địa chỉ repo này> tele-agy
-cd tele-agy
+git clone <địa chỉ repo này>
+cd tele-antigravity-shopee-affiliate
 powershell -ExecutionPolicy Bypass -File setup.ps1
 ```
 Script sẽ:
