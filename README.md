@@ -27,7 +27,7 @@ Script sẽ:
 3. Hỏi token bot, rồi bảo bạn nhắn một tin cho bot để lấy Telegram ID của bạn.
 4. Lưu cấu hình vào `.env`, cài tự chạy khi bật máy, rồi chạy bot.
 
-Nếu dùng Claude Code: mở thư mục repo và nói "cài bot tele-agy", Claude sẽ dùng skill `tele-agy-setup`.
+**Nhờ trợ lý AI cài:** mở thư mục repo bằng **Antigravity** (skill ở `.agents/skills/`) hoặc **Claude Code** (skill ở `.claude/skills/`) rồi nói "cài bot tele-agy". Trợ lý sẽ hỏi token và Telegram ID rồi chạy cài. Nếu `agy` chưa đăng nhập, bạn phải tự gõ `agy` để đăng nhập một lần.
 
 ## Dùng
 | Trên Telegram | Tác dụng |
