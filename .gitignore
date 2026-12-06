@@ -3,3 +3,4 @@
 bot.log
 workspace/
 __pycache__/
+.playwright-mcp/
