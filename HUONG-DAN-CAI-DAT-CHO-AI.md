@@ -107,11 +107,13 @@ Nhờ người dùng:
 3. Gửi cho bot **một ảnh sản phẩm**, phần chú thích ghi:
    ```
    mẫu: <tên một ảnh trong dự án Dáng mẫu>
+   số ảnh: 1
    tên: <tên sản phẩm>
    link: <link affiliate Shopee>
    ```
-   Muốn nhiều ảnh: thêm dòng `số ảnh: 3`, hoặc ghi nhiều mẫu `mẫu: nu 1, nu 2`. Tối đa 6 ảnh.
-4. Chờ khoảng 1–2 phút mỗi ảnh. Bot gửi lại bài đăng Facebook và các file ảnh 2K.
+   Bắt buộc đủ ảnh + 4 dòng. Thiếu thì bot gửi checklist ✅/⬜ và chờ nhắn bổ sung (gõ `/format` để xem mẫu).
+   Nhiều mẫu: `mẫu: nu 1, nu 2` (số ảnh tính cho mỗi mẫu). Tối đa 6 ảnh.
+4. Chờ khoảng 1–2 phút mỗi ảnh. Bot gửi lại bài đăng Facebook và các file ảnh 2K. Gõ `/stop` nếu cần dừng.
 
 Xong thì tóm tắt ngắn cho người dùng cách dùng hằng ngày, trong `README.md` mục "Dùng" và "Ghép ảnh sản phẩm".
 
