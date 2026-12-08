@@ -19,14 +19,14 @@ and (2) a ready-to-post Facebook text with their affiliate link.
   tên: Áo thun nam cổ tròn
   link: https://s.shopee.vn/xxxx
   ```
-  Field names may be missing or written loosely. Read what you can.
+  **All four lines are required** (mẫu, số ảnh, tên, link). The Telegram bot already refuses photos whose
+  caption misses one; if a request still lacks one, stop before generating and ask for it. Do not guess.
 
 **Number of images**: the tool makes 1 image per run, so make several images by running it several times.
 - `mẫu:` with one name and `số ảnh: N` → N images with that model.
 - `mẫu:` with several names separated by commas → 1 image per model, in the order given. If `số ảnh: N` is
   also given, make N images per model.
-- No `số ảnh` → 1 image per model.
-- Maximum **6 images** per request. If more is asked, make 6 and say so in one line.
+- Maximum **6 images** per request. If more is asked, stop and ask the user to lower it.
 Build the job list first, e.g. `[nu fix 1, nu fix 1, nu fix 2]`, check every model name exists (step 3), then
 generate.
 
@@ -38,8 +38,7 @@ The user decides the model. If they wrote a name, pick the picker option that ma
 and extra spaces). If they only wrote "nữ"/"nam" or no model: if exactly one name in the list fits, use it;
 otherwise **stop before generating and ask which model**, listing the names from the picker. Do not guess.
 
-If the product photo is missing, stop and ask for it. Name and link are only needed for the post: if missing,
-still make the image, and write `[LINK]` / a generic name in the post and say so.
+If the product photo, name or link is missing, stop and ask for it before generating.
 
 ## Prerequisites (tell the user if one is missing; do not try to work around it)
 

@@ -39,6 +39,9 @@ Trợ lý sẽ làm từng bước, chỉ dừng lại để nhờ bạn làm nh
 |---|---|
 | Nhắn bất kỳ | Gửi yêu cầu cho Antigravity (nối tiếp cuộc trò chuyện) |
 | Gửi **ảnh sản phẩm** kèm chú thích | Ghép sản phẩm lên người mẫu trên Google Flow, trả về ảnh 2K và bài đăng Facebook |
+| `/format` | Hiện mẫu chú thích và bắt đầu khai báo một sản phẩm (trả lời ngay, không gọi Antigravity) |
+| `/stop` | Dừng ngay việc đang chạy (ghép ảnh, trả lời...) và bỏ các việc đang xếp hàng |
+| `/huy` | Hủy sản phẩm đang khai báo dở |
 | `/new` | Bắt đầu cuộc trò chuyện mới |
 
 ## Ghép ảnh sản phẩm (Google Flow)
@@ -46,6 +49,7 @@ Trợ lý sẽ làm từng bước, chỉ dừng lại để nhờ bạn làm nh
 Gửi cho bot **một ảnh sản phẩm**, phần chú thích ghi:
 ```
 mẫu: nu fix 1
+số ảnh: 1
 tên: Áo thun nam cổ tròn
 link: https://s.shopee.vn/xxxx
 ```
@@ -57,9 +61,10 @@ Antigravity mở Google Flow trên Chrome của bạn, chọn ảnh người m�
 | `mẫu: nu fix 1` + `số ảnh: 3` | 3 ảnh, cùng mẫu `nu fix 1` |
 | `mẫu: nu fix 1, nu fix 2, nam so mi` | 3 ảnh, mỗi mẫu 1 ảnh |
 | `mẫu: nu fix 1, nu fix 2` + `số ảnh: 2` | 4 ảnh, mỗi mẫu 2 ảnh |
-| Không ghi `số ảnh` | 1 ảnh cho mỗi mẫu |
 
 Tối đa **6 ảnh** mỗi lần gửi. Bài đăng Facebook vẫn chỉ có 1 bài.
+
+**Bắt buộc đủ 4 dòng** `mẫu`, `số ảnh`, `tên`, `link` (ghi không dấu cũng được, link có thể dán trần). Nếu ảnh gửi lên còn thiếu hoặc sai (`số ảnh` không phải số, link không bắt đầu bằng `https://`, tổng quá 6 ảnh), bot **chưa làm** mà **giữ ảnh lại** và nhắc đúng những dòng còn thiếu. Bạn chỉ cần nhắn tiếp các dòng đó, không phải gửi lại ảnh; đủ là bot tự ghép. Cũng có thể gõ `/format` trước rồi gửi ảnh và từng dòng theo thứ tự tùy ý. Khi đang chờ, nhắn mỗi con số (vd `2`) được hiểu là số ảnh; nếu chỉ còn thiếu một dòng thì nhắn thẳng giá trị. Gõ `/huy` để bỏ ảnh đang chờ (ảnh chờ quá 30 phút cũng tự bỏ). Gõ `/format` để xem mẫu.
 
 ### Chuẩn bị (mỗi người làm một lần)
 1. **Chrome**: chọn một profile Chrome, đăng nhập Google Flow (flow.google.com) trên profile đó.
@@ -73,6 +78,9 @@ Tối đa **6 ảnh** mỗi lần gửi. Bài đăng Facebook vẫn chỉ có 1 
 - Nếu chính bạn đang mở Chrome profile đó thì bot dùng luôn cửa sổ đang mở: đừng **thu nhỏ** cửa sổ trong lúc bot chạy (bị cửa sổ khác che thì không sao).
 - Máy **ngủ (sleep)** thì bot dừng. Chưa thử trường hợp màn hình đang khóa (Win+L).
 - Đừng để hai trợ lý AI cùng điều khiển Chrome một lúc.
+- **Nhiều sản phẩm:** khi một sản phẩm đủ thông tin, bot bắt đầu ghép và hỏi "Làm thêm sản phẩm khác không?" (nút Có / Không, hoặc nhắn "có"/"không"). Chọn Có thì khai báo sản phẩm tiếp theo ngay trong lúc bot đang ghép; các sản phẩm được ghép lần lượt, xong cái nào gửi kết quả cái đó.
+- Muốn dừng giữa chừng: gõ `/stop`. Bot tắt Antigravity (và Chrome do nó mở). Ảnh Flow đã tạo xong vẫn nằm trong thư viện Flow.
+- Trong lúc bot đang làm, bạn vẫn nhắn được: lệnh và khai báo sản phẩm mới được trả lời ngay, còn việc cần Antigravity thì xếp hàng làm lần lượt.
 - Không dùng bot để mở trang Shopee: Shopee chặn truy cập tự động bằng CAPTCHA.
 
 ## Quản lý
